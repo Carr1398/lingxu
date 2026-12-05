@@ -1,0 +1,9 @@
+# 构建产物
+build/
+*.apk
+*.aab
+*.jks
+*.keystore
+# 临时文件
+*.log
+.DS_Store
