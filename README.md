@@ -4,6 +4,14 @@
 
 > 自己用的小工具，没有上架商店，用 GitHub Actions 之外的极简方式（aapt2 + javac + d8）直接构建。
 
+## 截图
+
+<p align="center">
+  <img src="docs/screen-1-list.jpg" width="240" alt="封面墙" />
+  <img src="docs/screen-2-detail.jpg" width="240" alt="详情页" />
+  <img src="docs/screen-3-settings.jpg" width="240" alt="设置" />
+</p>
+
 ## 功能
 
 - **封面墙**：3:4 卡片，封面、状态、评分、时长一眼可见
@@ -37,6 +45,16 @@
 > 注意：Google 官方 build-tools 只提供 x86_64 的 `aapt2`。本项目在 arm64 设备上构建时，使用 Debian/Ubuntu 的 `android-libaapt`、`zipalign`、`apksigner` 等 arm64 包。
 
 签名：请使用你自己的 keystore，**不要**把 `.jks` 提交到仓库。
+
+也可以直接用环境变量指定签名：
+
+```sh
+KEYSTORE=/path/to/your.jks KS_PASS=你的密码 ./build.sh dist/lingxu.apk
+```
+
+## 自动构建
+
+`.github/workflows/build.yml` 会在每次 push 到 `main` 或打标签时，用 GitHub 的 Ubuntu runner 自动构建 APK，产物在 Actions 的 Artifacts 里下载。CI 用的是临时签名证书，仅供构建验证，请勿用于正式分发。
 
 ## 隐私
 

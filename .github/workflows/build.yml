@@ -1,0 +1,37 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: 安装 Android SDK 组件
+        run: |
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
+          echo "SDK=$SDK" >> $GITHUB_ENV
+
+      - name: 构建 APK
+        run: |
+          keytool -genkeypair -keystore ci.jks -alias lingxu -keyalg RSA -keysize 2048 \
+            -validity 3650 -storepass android -keypass android -dname "CN=CI" > /dev/null 2>&1
+          ANDROID_SDK_ROOT="$SDK" KEYSTORE="$PWD/ci.jks" ./build.sh dist/lingxu.apk
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: lingxu-apk
+          path: dist/lingxu.apk
