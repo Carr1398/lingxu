@@ -51,3 +51,8 @@
 ## License
 
 MIT
+
+## 第三方资源
+
+- 字体：[霞鹜文楷 Lite](https://github.com/lxgw/LxgwWenKai)（SIL Open Font License 1.1，见 `assets/fonts/OFL.txt`）
+- 封面图：来自 VNDB，版权归各自开发商所有，仅用于界面展示
